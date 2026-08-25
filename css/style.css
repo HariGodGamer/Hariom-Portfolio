@@ -846,8 +846,39 @@ main.transition-out-up {
   /* The heading lives outside .dashboard-viewport, so it never picked up the
      page gutter and sat flush against the screen edge. */
   .panel-header {
-    padding: 0 2.5rem;
-    margin-bottom: 1.25rem;
+    padding: 2.25rem 2.5rem 0;
+    margin-bottom: 1.5rem;
+  }
+
+  /* On desktop this title is a 48px ghost watermark at opacity .08 - a
+     background texture. On mobile the same element rendered as solid white
+     800-weight type, so it became the loudest thing on the page and read as
+     a different design language. Restyle it as an eyebrow label with accent
+     rules, matching the section labels used elsewhere on the site. */
+  .panel-header::before,
+  .panel-header::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.3));
+  }
+
+  .panel-header::after {
+    background: linear-gradient(90deg, rgba(204, 255, 0, 0.3), transparent);
+  }
+
+  /* Page title stays near-white while the lime rules carry the accent. The
+     section labels inside a page ("Prime Credentials") are lime, so making
+     this lime too produced two identical-looking labels stacked on the
+     certificates page with no readable hierarchy. Small + widely tracked is
+     what keeps it in-theme; the old problem was 24px solid-white 800. */
+  .panel-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(250, 250, 250, 0.92);
+    white-space: nowrap;
+    text-shadow: none;
   }
 
   /* Desktop centres each section inside a 100vh box. On a phone that pushed
@@ -870,14 +901,14 @@ main.transition-out-up {
   }
 
   .panel-header {
-    padding: 0 1.5rem;
+    padding: 2rem 1.5rem 0;
     margin-bottom: 1rem;
   }
 
-  /* 1.75rem ran "SELECTED DEPLOYMENTS" past the right edge at 390px */
+  /* Kept a touch above the 0.78rem section labels so the page title still
+     outranks them where both appear (certificates). */
   .panel-title {
-    font-size: 1.5rem;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
   }
 }
