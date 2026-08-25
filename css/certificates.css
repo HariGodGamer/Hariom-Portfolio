@@ -546,6 +546,12 @@
    -------------------------------------------------------------------------- */
 
 @media (max-width: 1023px) {
+  /* .certificates-panel sets its own padding, which outranks the shared
+     "section" rule - repeat the mobile spacing here. */
+  .certificates-panel {
+    padding: 1.5rem 0 3rem;
+  }
+
   .cert-featured-grid {
     grid-template-columns: 1fr;
     gap: 2rem;

@@ -843,8 +843,20 @@ main.transition-out-up {
     max-width: 100%;
   }
 
+  /* The heading lives outside .dashboard-viewport, so it never picked up the
+     page gutter and sat flush against the screen edge. */
+  .panel-header {
+    padding: 0 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Desktop centres each section inside a 100vh box. On a phone that pushed
+     the content ~150px below the heading and left a dead void. Anchor it to
+     the top instead - min-height stays 100vh so page-snap scrolling and the
+     swipe navigation behave exactly as before. */
   section {
-    padding: 6.5rem 0;
+    justify-content: flex-start;
+    padding: 1.5rem 0 3rem;
   }
 }
 
@@ -854,10 +866,18 @@ main.transition-out-up {
   }
 
   section {
-    padding: 5rem 0;
+    padding: 1.25rem 0 2.5rem;
   }
 
+  .panel-header {
+    padding: 0 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* 1.75rem ran "SELECTED DEPLOYMENTS" past the right edge at 390px */
   .panel-title {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
   }
 }

@@ -600,10 +600,27 @@
     padding-left: 1.5rem;
   }
 
+  /* position:fixed resolves against the nearest TRANSFORMED ancestor, not the
+     viewport. Both main (transform: translateY(0) in style.css) and this
+     container (.reveal.visible) carry an identity transform, which pinned the
+     fullscreen overlay 24px right / 80px down and pushed the page 24px wider
+     than the screen. Identity transforms still create a containing block.
+     Scoped here because experience.css only loads on this page. */
+  main {
+    transform: none;
+  }
+
+  .timeline-chronology-container.focus-mode,
+  .timeline-chronology-container.reveal.visible {
+    transform: none;
+  }
+
   .timeline-details-viewport:not(.closed) {
     position: fixed;
     top: 0;
     left: 0;
+    /* base rule's margin-top: 1rem still offsets a fixed box */
+    margin: 0;
     width: 100vw;
     height: 100vh;
     max-height: 100vh !important;

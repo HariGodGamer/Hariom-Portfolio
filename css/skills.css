@@ -48,8 +48,35 @@
   margin-bottom: 2rem;
 }
 
+/* Was a 1.6rem emoji; now an inline SVG so it scales and takes the card's
+   accent colour instead of rendering as a full-colour system glyph. */
 .card-icon-tag {
-  font-size: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+}
+
+.card-icon-tag svg {
+  width: 21px;
+  height: 21px;
+}
+
+.skill-matrix-card.accent-green .card-icon-tag {
+  color: var(--accent-green);
+}
+
+.skill-matrix-card.accent-red .card-icon-tag {
+  color: var(--accent-red);
+}
+
+.skill-matrix-card.accent-blue .card-icon-tag {
+  color: var(--accent-blue);
 }
 
 .skill-matrix-card h3 {
