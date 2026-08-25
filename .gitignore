@@ -1,0 +1,25 @@
+# Secrets and local config
+server/.env
+
+# Real form submissions and visitor uploads — personal data, never publish
+server/submissions.csv
+server/uploads/
+
+# Dependencies
+node_modules/
+
+# Original full-size certificate scans (web-optimised copies live in
+# images/certificates/ and are what the site actually serves)
+certificate/
+
+# Local design working files for the canvas mockup
+design/
+
+# Unused source images kept locally
+images/hariom photo.png
+images/hariom.png
+
+# OS noise
+Thumbs.db
+.DS_Store
+desktop.ini

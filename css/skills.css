@@ -1,0 +1,119 @@
+/* ==========================================================================
+   SKILLS / SYSTEM TOOLKIT PAGE SPECIFIC STYLES
+   ========================================================================== */
+
+.skills-glass-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-matrix-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.skill-matrix-card:hover {
+  transform: translateY(-2px);
+}
+
+.skill-matrix-card.accent-green:hover {
+  border-color: rgba(204, 255, 0, 0.2);
+}
+
+.skill-matrix-card.accent-red:hover {
+  border-color: rgba(255, 45, 85, 0.2);
+}
+
+.skill-matrix-card.accent-blue:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+}
+
+.card-glow-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 120px at top left, rgba(255, 255, 255, 0.01) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card-icon-tag {
+  font-size: 1.6rem;
+}
+
+.skill-matrix-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.matrix-skill-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.matrix-skill-list li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.2s;
+}
+
+.matrix-skill-list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.skill-matrix-card.accent-green .matrix-skill-list li::before {
+  background: var(--accent-green);
+}
+
+.skill-matrix-card.accent-red .matrix-skill-list li::before {
+  background: var(--accent-red);
+}
+
+.skill-matrix-card.accent-blue .matrix-skill-list li::before {
+  background: var(--accent-blue);
+}
+
+.skill-matrix-card:hover .matrix-skill-list li {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .skills-glass-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .skill-matrix-card {
+    padding: 1.8rem;
+  }
+
+  .matrix-skill-list {
+    grid-template-columns: 1fr;
+  }
+}

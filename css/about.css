@@ -1,0 +1,128 @@
+/* ==========================================================================
+   ABOUT / CORE DIRECTIVES PAGE SPECIFIC STYLES
+   ========================================================================== */
+
+.about-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.about-story-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  padding: 3rem;
+  border-radius: 20px;
+  position: relative;
+}
+
+.glass-corner-decor {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 15px;
+  height: 15px;
+  border-top: 2px solid var(--accent-green);
+  border-left: 2px solid var(--accent-green);
+}
+
+.about-story-glass p {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.about-story-glass p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.story-lead {
+  font-size: 1.15rem !important;
+  color: var(--text) !important;
+}
+
+/* Statistics dashboard grid */
+.stats-glass-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.cyber-stat-box {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2.2rem 1.4rem;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.cyber-stat-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.stat-indicator {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.stat-indicator.green {
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green);
+}
+
+.stat-indicator.red {
+  background: var(--accent-red);
+  box-shadow: 0 0 6px var(--accent-red);
+}
+
+.stat-indicator.blue {
+  background: var(--accent-blue);
+  box-shadow: 0 0 6px var(--accent-blue);
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.04em;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.65rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .about-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .stats-glass-grid {
+    grid-template-columns: 1fr;
+  }
+}

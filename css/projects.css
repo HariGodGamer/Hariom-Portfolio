@@ -1,0 +1,198 @@
+/* ==========================================================================
+   PROJECTS / SELECTED DEPLOYMENTS PAGE SPECIFIC STYLES
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .panel-title {
+    font-size: 2.5rem;
+  }
+}
+
+.cyber-projects-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.cyber-project-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.cyber-project-card:hover {
+  transform: translateY(-4px);
+}
+
+.featured-cyber-card {
+  grid-column: span 2;
+}
+
+/* Side decorative color neon lines */
+.card-neon-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  z-index: 2;
+}
+
+.card-neon-edge.green {
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green);
+}
+
+.card-neon-edge.red {
+  background: var(--accent-red);
+  box-shadow: 0 0 10px var(--accent-red);
+}
+
+.card-neon-edge.blue {
+  background: var(--accent-blue);
+  box-shadow: 0 0 10px var(--accent-blue);
+}
+
+.project-card-inner {
+  padding: 3rem;
+}
+
+.project-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.meta-tag {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.neon-green-txt {
+  color: var(--accent-green);
+}
+
+.neon-red-txt {
+  color: var(--accent-red);
+}
+
+.neon-blue-txt {
+  color: var(--accent-blue);
+}
+
+.project-num {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.project-card-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.1rem;
+}
+
+.project-card-title a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.project-card-title a:hover {
+  color: var(--accent-green);
+}
+
+.project-card-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.project-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.project-badges-row span {
+  font-size: 0.7rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  color: var(--text-muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.cyber-project-card:hover .project-badges-row span {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.project-card-actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.btn-card-link {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.3s;
+}
+
+.btn-card-link:hover {
+  color: var(--accent-green);
+}
+
+.arrow-indicator {
+  transition: transform 0.2s;
+}
+
+.btn-card-link:hover .arrow-indicator {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .cyber-projects-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-cyber-card {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .project-card-inner {
+    padding: 1.8rem;
+  }
+
+  .project-card-title {
+    font-size: 1.38rem;
+  }
+}
